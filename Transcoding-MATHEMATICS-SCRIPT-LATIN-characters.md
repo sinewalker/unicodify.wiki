@@ -64,3 +64,6 @@ Quite a big difference between the offsets:
 So, still use a table, but with the UTF-8 encodings, not the Unicode codepoints.
 
 
+----
+
+Hmm, only, the UTF-8 codepoint doesn't work.  [Does Javascript have a unicode problem](https://mathiasbynens.be/notes/javascript-unicode)? (I'm hoping not...)
