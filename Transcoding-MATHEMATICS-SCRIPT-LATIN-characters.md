@@ -40,3 +40,27 @@ again, in hex:
 ```
 
 a difference between the differences, of 6. So, either the code will need to judge if it's converting upper or lower and then make the right difference, or else I'll have to have a table.
+
+----
+
+
+Ah, but above are the Unicode the *codepoints*. The javascript requires the UTF-8 encodings.
+
+In UTF-8, MATHEMATICAL SCRIPT SMALL A (U+1D4B6) is encoded to `09d92b6`
+and MATHEMATICAL SCRIPT CAPITAL A (U+1D49C) is `f09d929c`
+
+Quite a big difference between the offsets:
+
+```
+>>> hex(0x09d92b6-0x61)
+'0x9d9255'
+>>> hex(0xf09d929c-0x41)
+'0xf09d925b'
+>>> hex(0xf09d925b-0x9d9255)
+'0xf0000006'
+>>>
+```
+
+So, still use a table, but with the UTF-8 encodings, not the Unicode codepoints.
+
+
